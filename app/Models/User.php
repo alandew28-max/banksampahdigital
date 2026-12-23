@@ -29,4 +29,12 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    /**
+     * Mencari user berdasarkan kolom tertentu (default: email).
+     */
+    public static function findByEmail(string $value, string $field = 'email'): ?self
+    {
+        return self::where($field, $value)->first();
+    }
 }
