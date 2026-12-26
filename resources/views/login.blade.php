@@ -16,7 +16,7 @@
                 <div class="card shadow-sm border-0 rounded-3 p-3">
                     <div class="card-body">
                         <div class="text-center mb-4">
-                            <h3 class="fw-bold text-primary">Login</h3>
+                            <h3 class="fw-bold text-success">Login</h3>
                         </div>
 
                         @if (session('success'))
@@ -51,10 +51,10 @@
                                 <label for="password" class="form-label fw-semibold">Kata Sandi</label>
                                 <input type="password" class="form-control" id="password" name="password" placeholder="Masukkan kata sandi" required>
                             </div>
-                            <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">Masuk</button>
+                            <button type="submit" class="btn btn-success w-100 py-2 fw-semibold">Masuk</button>
                         </form>
                         <div class="text-center mt-4">
-                            <p class="text-muted small mb-0">Belum punya akun? <a href="{{ route('register') }}" class="text-primary text-decoration-none">Daftar</a></p>
+                            <p class="text-muted small mb-0">Belum punya akun? <a href="{{ route('register') }}" class="text-success text-decoration-none">Daftar</a></p>
                         </div>
                     </div>
                 </div>

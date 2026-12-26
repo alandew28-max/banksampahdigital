@@ -15,7 +15,7 @@
             <div class="col-11 col-sm-8 col-md-6 col-lg-5">
                 <div class="card shadow-sm border-0 rounded-3 p-4 text-center">
                     <div class="card-body">
-                        <h3 class="fw-bold text-primary mb-2">Selamat Datang!</h3>
+                        <h3 class="fw-bold text-seccuss mb-2">Selamat Datang!</h3>
                         <p class="text-muted mb-4">Halo, <span class="fw-semibold text-dark">{{ session('user_name') }}</span>. Kamu berhasil masuk ke dashboard.</p>
                         <form action="{{ route('logout') }}" method="POST">
                             @csrf

@@ -19,7 +19,7 @@
 
                         <!-- Header / Judul -->
                         <div class="text-center mb-4">
-                            <h3 class="fw-bold text-primary">Daftar Akun</h3>
+                            <h3 class="fw-bold text-success">Daftar Akun</h3>
                             <p class="text-muted small">Lengkapi data di bawah ini untuk membuat akun baru.</p>
                         </div>
 
@@ -52,12 +52,12 @@
                                 <label for="password_confirmation" class="form-label fw-semibold">Konfirmasi Kata Sandi</label>
                                 <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" placeholder="Masukkan kata sandi anda kembali" required>
                             </div>
-                            <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">Daftar</button>
+                            <button type="submit" class="btn btn-success w-100 py-2 fw-semibold">Daftar</button>
                         </form>
 
                         <!-- Footer Link -->
                         <div class="text-center mt-4">
-                            <p class="text-muted small mb-0">Sudah punya akun? <a href="{{ route('login') }}" class="text-primary text-decoration-none">Masuk di sini</a></p>
+                            <p class="text-muted small mb-0">Sudah punya akun? <a href="{{ route('login') }}" class="text-success text-decoration-none">Masuk di sini</a></p>
                         </div>
 
                     </div>
