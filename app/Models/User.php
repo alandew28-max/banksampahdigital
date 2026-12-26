@@ -10,12 +10,24 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
-#[Hidden(['password', 'remember_token'])]
+#[Fillable(['nama_user', 'email_user', 'password_user', 'role'])]
+#[Hidden(['password_user'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
+
+    protected $table = 'users';
+
+    protected $primaryKey = 'id_user';
+
+    /**
+     * Override kolom password default untuk autentikasi Laravel.
+     */
+    public function getAuthPassword(): string
+    {
+        return $this->password_user;
+    }
 
     /**
      * Get the attributes that should be cast.
@@ -25,15 +37,14 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'password_user' => 'hashed',
         ];
     }
 
     /**
-     * Mencari user berdasarkan kolom tertentu (default: email).
+     * Mencari user berdasarkan kolom tertentu (default: email_user).
      */
-    public static function findByEmail(string $value, string $field = 'email'): ?self
+    public static function findByEmail(string $value, string $field = 'email_user'): ?self
     {
         return self::where($field, $value)->first();
     }

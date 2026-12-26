@@ -27,8 +27,8 @@ class AuthController extends Controller
     {
         // 1. Validasi input form
         $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
+            'name' => 'required|string|max:100',
+            'email' => 'required|email|max:100|unique:users,email_user',
             'password' => 'required|min:8',
             'password_confirmation' => 'required',
         ]);
@@ -40,11 +40,12 @@ class AuthController extends Controller
             ])->withInput();
         }
 
-        // 3. Simpan ke database menggunakan Model (password otomatis di-hash oleh cast di Model User)
+        // 3. Simpan ke database menggunakan Model (password_user otomatis di-hash oleh cast di Model User)
         $user = new User();
-        $user->name = $request->name;
-        $user->email = $request->email;
-        $user->password = $request->password;
+        $user->nama_user = $request->name;
+        $user->email_user = $request->email;
+        $user->password_user = $request->password;
+        $user->role = 'user'; // default akun baru adalah user
         $user->save();
 
         // 4. Arahkan ke halaman login dengan pesan sukses
@@ -78,11 +79,12 @@ class AuthController extends Controller
         $user = User::findByEmail($request->email);
 
         // 3. Cek apakah user ditemukan DAN password cocok (verifikasi hash)
-        if ($user && Hash::check($request->password, $user->password)) {
+        if ($user && Hash::check($request->password, $user->password_user)) {
             $request->session()->regenerate();
             session([
-                'user_id' => $user->id,
-                'user_name' => $user->name,
+                'user_id' => $user->id_user,
+                'user_name' => $user->nama_user,
+                'user_role' => $user->role,
             ]);
             return redirect('/dashboard');
         }
@@ -96,7 +98,7 @@ class AuthController extends Controller
      */
     public function logout(Request $request)
     {
-        $request->session()->forget(['user_id', 'user_name']);
+        $request->session()->forget(['user_id', 'user_name', 'user_role']);
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
