@@ -1,10 +1,12 @@
 <?php
 
+use App\Http\Controllers\JenisSampahController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\NasabahController;
 use App\Models\ProfilNasabah;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
 
 Route::resource('nasabah', NasabahController::class);
 
@@ -45,3 +47,5 @@ Route::get('/dashboard', function (Request $request) {
 
     return view('dashboard', compact('nasabah'));
 })->name('dashboard');
+
+Route::resource('jenis-sampah', JenisSampahController::class)->except(['create', 'show', 'edit']);

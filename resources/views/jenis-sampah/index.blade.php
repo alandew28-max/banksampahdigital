@@ -12,16 +12,19 @@
 
     <style>
         body {
-            background-color: #f8faf9;
-            color: #1f2937;
+            background-color: #f4f7f6;
         }
 
-        .text-emerald {
-            color: #0f7653;
+        .bg-emerald {
+            background-color: #0f7653;
         }
 
         .bg-emerald-soft {
             background-color: #e9f7f1;
+        }
+
+        .text-emerald {
+            color: #0f7653;
         }
 
         .btn-emerald {
@@ -39,12 +42,12 @@
             width: 40px;
             height: 40px;
             border-radius: 10px;
-            background-color: #0f7653;
+            background-color: #0f8a5f;
             color: #ffffff;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.2rem;
+            font-size: 1.25rem;
         }
 
         .nav-tab-active {
@@ -53,50 +56,34 @@
             border-radius: 10px;
         }
 
-        /* Badge Kategori */
         .badge-kertas {
-            background-color: #fff7ed;
-            color: #c2410c;
-            border: 1px solid #ffedd5;
+            background-color: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fde68a;
         }
 
         .badge-plastik {
-            background-color: #ecfdf5;
-            color: #047857;
-            border: 1px solid #d1fae5;
+            background-color: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
         }
 
         .badge-logam {
-            background-color: #f1f5f9;
-            color: #475569;
-            border: 1px solid #e2e8f0;
+            background-color: #e2e8f0;
+            color: #334155;
+            border: 1px solid #cbd5e1;
         }
 
         .badge-kaca {
-            background-color: #f0f9ff;
+            background-color: #e0f2fe;
             color: #0369a1;
-            border: 1px solid #e0f2fe;
+            border: 1px solid #bae6fd;
         }
 
         .badge-default {
-            background-color: #f3f4f6;
-            color: #374151;
-            border: 1px solid #e5e7eb;
-        }
-
-        .table-custom th {
-            font-size: 0.72rem;
-            letter-spacing: 0.04em;
-            font-weight: 600;
-            color: #6b7280;
-            background-color: #ffffff;
-            border-bottom: 1px solid #e5e7eb;
-        }
-
-        .table-custom td {
-            border-bottom: 1px solid #f1f5f9;
-            padding-top: 1rem;
-            padding-bottom: 1rem;
+            background-color: #f1f5f9;
+            color: #475569;
+            border: 1px solid #e2e8f0;
         }
     </style>
 </head>
@@ -171,8 +158,8 @@
                 </p>
             </div>
             <div>
-                <button type="button" class="btn btn-emerald px-3 py-2 fw-semibold rounded-3 shadow-sm" data-bs-toggle="modal" data-bs-target="#modalTambah">
-                    + Tambah Jenis Sampah
+                <button type="button" class="btn btn-emerald px-3 py-2 fw-semibold rounded-3" data-bs-toggle="modal" data-bs-target="#modalTambah">
+                    <i class="bi bi-plus-lg me-1"></i> Tambah Jenis Sampah
                 </button>
             </div>
         </div>
@@ -197,25 +184,19 @@
             </div>
         @endif
 
-        <!-- Card Search & Filter -->
+        <!-- Filter & Pencarian -->
         <div class="card border rounded-4 shadow-sm mb-4">
             <div class="card-body p-3">
                 <form method="GET" action="{{ route('jenis-sampah.index') }}" class="row g-2 align-items-center">
-                    <div class="col-12 col-md-9 col-lg-10">
+                    <div class="col-12 col-md-9">
                         <div class="input-group">
                             <span class="input-group-text bg-white border-end-0 text-muted">
                                 <i class="bi bi-search"></i>
                             </span>
-                            <input
-                                type="text"
-                                name="search"
-                                value="{{ request('search') }}"
-                                class="form-control border-start-0 shadow-none small"
-                                placeholder="Cari nama jenis sampah..."
-                            >
+                            <input type="text" name="search" value="{{ request('search') }}" class="form-control border-start-0 shadow-none small" placeholder="Cari nama jenis sampah...">
                         </div>
                     </div>
-                    <div class="col-12 col-md-3 col-lg-2">
+                    <div class="col-8 col-md-2">
                         <select name="kategori" class="form-select shadow-none small" onchange="this.form.submit()">
                             <option value="Semua Kategori">Semua Kategori</option>
                             @foreach($kategoris as $kat)
@@ -225,21 +206,25 @@
                             @endforeach
                         </select>
                     </div>
+                    <div class="col-4 col-md-1 d-grid">
+                        <button type="submit" class="btn btn-dark btn-sm py-2">Cari</button>
+                    </div>
                 </form>
             </div>
         </div>
 
-        <!-- Card Tabel Jenis Sampah -->
+        <!-- Tabel Jenis Sampah -->
         <div class="card border rounded-4 shadow-sm overflow-hidden">
             <div class="table-responsive">
-                <table class="table table-hover table-custom align-middle mb-0">
-                    <thead>
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
                         <tr>
-                            <th class="px-4 py-3">ID</th>
-                            <th class="py-3">NAMA JENIS SAMPAH</th>
-                            <th class="py-3">KATEGORI</th>
-                            <th class="py-3">SATUAN</th>
-                            <th class="py-3 pe-4">HARGA PER KG</th>
+                            <th class="small text-muted px-4 py-3">ID</th>
+                            <th class="small text-muted py-3">NAMA JENIS SAMPAH</th>
+                            <th class="small text-muted py-3">KATEGORI</th>
+                            <th class="small text-muted py-3">SATUAN</th>
+                            <th class="small text-muted py-3">HARGA PER KG</th>
+                            <th class="small text-muted text-center py-3 pe-4">AKSI</th>
                         </tr>
                     </thead>
                     <tbody class="small">
@@ -254,21 +239,30 @@
                                 };
                             @endphp
                             <tr>
-                                <td class="px-4 text-muted">#{{ $item->id }}</td>
-                                <td class="fw-semibold text-dark">{{ $item->nama_jenis }}</td>
-                                <td>
-                                    <span class="badge rounded-pill px-3 py-1 fw-medium {{ $badgeClass }}">
+                                <td class="px-4 py-3 text-muted fw-medium">#{{ $item->id }}</td>
+                                <td class="py-3 fw-semibold text-dark">{{ $item->nama_jenis }}</td>
+                                <td class="py-3">
+                                    <span class="badge rounded-pill px-3 py-1 {{ $badgeClass }}">
                                         {{ $item->kategori }}
                                     </span>
                                 </td>
-                                <td class="text-secondary">{{ $item->satuan }}</td>
-                                <td class="fw-semibold text-dark pe-4">
+                                <td class="py-3 text-secondary">{{ $item->satuan }}</td>
+                                <td class="py-3 fw-bold text-dark">
                                     Rp {{ number_format($item->harga_per_kg, 0, ',', '.') }}
+                                </td>
+                                <td class="py-3 text-center pe-4">
+                                    <form action="{{ route('jenis-sampah.destroy', $item->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus {{ $item->nama_jenis }}?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-outline-danger btn-sm px-3">
+                                            Hapus
+                                        </button>
+                                    </form>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="text-center py-5 text-muted">
+                                <td colspan="6" class="text-center py-5 text-muted">
                                     Belum ada data jenis sampah.
                                 </td>
                             </tr>
@@ -321,15 +315,8 @@
     </div>
 
     <!-- Footer -->
-    <footer class="bg-white border-top py-3 mt-auto">
-        <div class="container d-flex justify-content-between align-items-center small text-muted">
-            <div>
-                <strong class="text-dark">BankSampah Digital</strong> &mdash; Project Pemrograman Web (Laravel) Universitas YARSI.
-            </div>
-            <div>
-                &copy; {{ date('Y') }}
-            </div>
-        </div>
+    <footer class="bg-white border-top py-3 text-center text-muted small mt-4">
+        &copy; {{ date('Y') }} BankSampah Digital &middot; Project Pemrograman Web
     </footer>
 
     <!-- Bootstrap JS CDN -->

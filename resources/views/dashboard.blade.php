@@ -144,11 +144,11 @@
 </li>
 
 
-                    <li class="nav-item">
-                        <a class="nav-link px-3 text-secondary fw-medium" href="#kategori-sampah">
-                            <i class="bi bi-tag me-1"></i> Jenis Sampah
-                        </a>
-                    </li>
+                   <li class="nav-item">
+    <a class="nav-link px-3 text-secondary fw-medium" href="{{ route('jenis-sampah.index') }}">
+        <i class="bi bi-tag me-1"></i> Jenis Sampah
+    </a>
+</li>
                     <li class="nav-item">
                         <a class="nav-link px-3 text-secondary fw-medium" href="#riwayat-setoran">
                             <i class="bi bi-file-earmark-text me-1"></i> Transaksi Setoran
