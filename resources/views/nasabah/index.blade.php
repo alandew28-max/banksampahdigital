@@ -1,195 +1,130 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Master Nasabah - BankSampah Digital</title>
-    <link href="https://jsdelivr.net" rel="stylesheet">
-    <link href="https://jsdelivr.net" rel="stylesheet">
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
     <style>
         body {
-            background-color: #f8fafc;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            color: #1e293b;
+            background-color: #f4f7f6;
         }
-        .navbar-custom {
-            background-color: #ffffff;
-            border-bottom: 1px solid #e2e8f0;
+
+        .bg-emerald-soft {
+            background-color: #e9f7f1;
         }
-        .brand-logo {
-            width: 38px;
-            height: 38px;
-            background-color: #059669;
-            color: white;
+
+        .text-emerald {
+            color: #0f7653;
+        }
+
+        .btn-emerald {
+            background-color: #0f8a5f;
+            color: #ffffff;
+            border: none;
+        }
+
+        .btn-emerald:hover {
+            background-color: #0b6e4b;
+            color: #ffffff;
+        }
+
+        .brand-box {
+            width: 40px;
+            height: 40px;
             border-radius: 10px;
-            display: flex;
+            background-color: #0f8a5f;
+            color: #ffffff;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.2rem;
+            font-size: 1.25rem;
         }
-        .nav-link-custom {
-            color: #64748b;
-            font-weight: 500;
-            font-size: 0.9rem;
-            padding: 8px 14px !important;
-            border-radius: 8px;
+
+        .nav-tab-active {
+            background-color: #e9f7f1;
+            color: #0b6e4b !important;
+            border-radius: 10px;
         }
-        .nav-link-custom:hover {
-            color: #059669;
-            background-color: #f0fdf4;
-        }
-        .nav-link-custom.active {
-            color: #059669 !important;
-            background-color: #ecfdf5;
-            font-weight: 600;
-        }
-        .btn-emerald {
-            background-color: #059669;
-            border-color: #059669;
-            color: #ffffff;
-            font-weight: 500;
-            border-radius: 8px;
-        }
-        .btn-emerald:hover {
-            background-color: #047857;
-            border-color: #047857;
-            color: #ffffff;
-        }
-        .btn-logout {
-            border: 1px solid #fecdd3;
-            color: #e11d48;
-            background-color: #fff1f2;
-            font-weight: 500;
-            border-radius: 8px;
-            font-size: 0.88rem;
-        }
-        .btn-logout:hover {
-            background-color: #ffe4e6;
-            color: #be123c;
-        }
-        .card-table {
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-            overflow: hidden;
-            background-color: #ffffff;
-        }
-        .table thead th {
-            background-color: #f8fafc;
-            color: #64748b;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 14px 16px;
-        }
-        .table tbody td {
-            padding: 16px;
-            vertical-align: middle;
-            border-bottom: 1px solid #f1f5f9;
-            font-size: 0.9rem;
-        }
+
         .badge-mahasiswa {
             background-color: #d1fae5;
             color: #065f46;
             font-weight: 600;
-            padding: 5px 12px;
-            border-radius: 6px;
-            font-size: 0.78rem;
         }
+
         .badge-umum {
             background-color: #e0f2fe;
             color: #075985;
             font-weight: 600;
-            padding: 5px 12px;
-            border-radius: 6px;
-            font-size: 0.78rem;
         }
-        .btn-action-edit {
-            background-color: #f1f5f9;
-            color: #475569;
-            border: none;
-            font-size: 0.8rem;
-            font-weight: 500;
-            padding: 4px 12px;
-            border-radius: 6px;
-        }
-        .btn-action-edit:hover {
-            background-color: #e2e8f0;
-            color: #1e293b;
-        }
-        .btn-action-delete {
-            background-color: #ffe4e6;
-            color: #e11d48;
-            border: none;
-            font-size: 0.8rem;
-            font-weight: 500;
-            padding: 4px 12px;
-            border-radius: 6px;
-        }
-        .btn-action-delete:hover {
-            background-color: #fecdd3;
-            color: #be123c;
-        }
-        .search-box {
-            border-radius: 10px;
-            border: 1px solid #e2e8f0;
-            background-color: #ffffff;
+
+        .table thead th {
+            font-size: 0.72rem;
+            letter-spacing: 0.04em;
+            color: #64748b;
+            font-weight: 700;
+            white-space: nowrap;
         }
     </style>
 </head>
-<body class="d-flex flex-column min-vh-100">
 
-    <!-- Navbar (Sama persis dengan Dashboard) -->
-    <nav class="navbar navbar-expand-lg navbar-custom py-2 sticky-top">
+<body class="min-vh-100 d-flex flex-column">
+
+    <!-- Navbar Utama -->
+    <nav class="navbar navbar-expand-lg bg-white border-bottom py-2 sticky-top">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url('/dashboard') }}">
-                <div class="brand-logo">
+            <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="{{ route('dashboard') }}">
+                <span class="brand-box">
                     <i class="bi bi-recycle"></i>
-                </div>
-                <div>
-                    <div class="fw-bold fs-6 text-dark">BankSampah Digital</div>
-                    <div class="text-muted" style="font-size: 0.72rem; margin-top: -2px;">Manajemen Tabungan Sampah & Green Economy</div>
+                </span>
+                <div class="lh-sm">
+                    <div class="fw-bold text-dark fs-6">BankSampah Digital</div>
+                    <small class="text-muted" style="font-size: 0.72rem;">Manajemen Tabungan Sampah &amp; Green Economy</small>
                 </div>
             </a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav mx-auto gap-1">
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
                     <li class="nav-item">
-                        <a class="nav-link nav-link-custom" href="{{ url('/dashboard') }}">
+                        <a class="nav-link px-3 text-secondary fw-medium" href="{{ route('dashboard') }}">
                             <i class="bi bi-house-door me-1"></i> Dashboard
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link nav-link-custom active" href="{{ route('nasabah.index') }}">
+                        <a class="nav-link px-3 fw-semibold nav-tab-active" href="{{ route('nasabah.index') }}">
                             <i class="bi bi-people me-1"></i> Data Nasabah
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link nav-link-custom" href="{{ url('/jenis-sampah') }}">
+                        <a class="nav-link px-3 text-secondary fw-medium" href="{{ route('jenis-sampah.index') }}">
                             <i class="bi bi-tag me-1"></i> Jenis Sampah
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link nav-link-custom" href="{{ url('/transaksi') }}">
-                            <i class="bi bi-receipt me-1"></i> Transaksi Setoran
+                        <a class="nav-link px-3 text-secondary fw-medium" href="{{ route('transaksi-setoran.index') }}">
+                            <i class="bi bi-file-earmark-text me-1"></i> Transaksi Setoran
                         </a>
                     </li>
                 </ul>
 
                 <div class="d-flex align-items-center gap-2">
-                    <a href="{{ url('/transaksi/create') }}" class="btn btn-emerald px-3 py-2" style="font-size: 0.88rem;">
-                        <i class="bi bi-plus-lg me-1"></i> Setor Sampah
+                    <a href="{{ route('transaksi-setoran.index', ['tab' => 'input']) }}" class="btn btn-emerald btn-sm px-3 py-2 fw-semibold rounded-3">
+                        + Setor Sampah
                     </a>
                     <form action="{{ route('logout') }}" method="POST" class="m-0">
                         @csrf
-                        <button type="submit" class="btn btn-logout px-3 py-2">
-                            <i class="bi bi-box-arrow-right me-1"></i> Keluar
+                        <button type="submit" class="btn btn-outline-danger btn-sm px-3 py-2 fw-semibold rounded-3" title="Keluar dari akun">
+                            <i class="bi bi-box-arrow-right"></i> Keluar
                         </button>
                     </form>
                 </div>
@@ -197,179 +132,206 @@
         </div>
     </nav>
 
-    <!-- Konten Data Master Nasabah (Muncul di bawah Navbar) -->
+    <!-- Konten Utama -->
     <main class="container my-4 flex-grow-1">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+
+        <!-- Header -->
+        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
             <div>
-                <h4 class="fw-bold mb-1">Data Master Nasabah</h4>
-                <p class="text-muted small mb-0">
-                    Kelola data nasabah sesuai tabel <code class="text-success">profil_nasabah</code>. Saldo bertambah otomatis dari transaksi setoran.
+                <h2 class="fw-bold mb-1 text-dark">Data Master Nasabah</h2>
+                <p class="text-muted mb-0 small">
+                    Kelola data nasabah sesuai tabel <code class="bg-emerald-soft text-emerald px-2 py-1 rounded">profil_nasabah</code>. Saldo bertambah otomatis dari transaksi setoran.
                 </p>
             </div>
             <div>
-                <button type="button" class="btn btn-emerald px-3 py-2" data-bs-toggle="modal" data-bs-target="#modalTambahNasabah">
+                <button type="button" class="btn btn-emerald px-3 py-2 fw-semibold rounded-3" data-bs-toggle="modal" data-bs-target="#modalTambahNasabah">
                     <i class="bi bi-plus-lg me-1"></i> Tambah Nasabah
                 </button>
             </div>
         </div>
 
-        @if(session('success'))
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                {{ session('success') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        @if (session('success'))
+            <div class="alert alert-success alert-dismissible fade show shadow-sm rounded-3 small mb-4" role="alert">
+                <i class="bi bi-check-circle-fill me-1"></i> {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
             </div>
         @endif
 
-        <!-- Pencarian & Filter -->
-        <form action="{{ route('nasabah.index') }}" method="GET" class="row g-2 mb-4">
-            <div class="col-md-10">
-                <div class="input-group search-box">
-                    <span class="input-group-text bg-transparent border-0 text-muted">
-                        <i class="bi bi-search"></i>
-                    </span>
-                    <input type="text" name="search" value="{{ request('search') }}" class="form-control border-0 shadow-none" placeholder="Cari nama nasabah atau alamat...">
-                </div>
+        @if ($errors->any())
+            <div class="alert alert-danger alert-dismissible fade show shadow-sm rounded-3 small mb-4" role="alert">
+                <ul class="mb-0 ps-3">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
             </div>
-            <div class="col-md-2">
-                <select name="status" class="form-select search-box shadow-none" onchange="this.form.submit()">
-                    <option value="">Semua Status</option>
-                    <option value="Mahasiswa" {{ request('status') == 'Mahasiswa' ? 'selected' : '' }}>Mahasiswa</option>
-                    <option value="Umum" {{ request('status') == 'Umum' ? 'selected' : '' }}>Umum</option>
-                </select>
-            </div>
-        </form>
+        @endif
 
-        <!-- Tabel Nasabah -->
-        <div class="card-table">
+        <!-- Kartu Tabel Data Nasabah -->
+        <div class="card border rounded-4 shadow-sm overflow-hidden">
+            <div class="card-body p-4 pb-3">
+                <form action="{{ route('nasabah.index') }}" method="GET" class="row g-2">
+                    <div class="col-md-9">
+                        <div class="input-group border rounded-3 bg-white">
+                            <span class="input-group-text bg-transparent border-0 text-muted">
+                                <i class="bi bi-search"></i>
+                            </span>
+                            <input type="text" name="search" value="{{ request('search') }}" class="form-control border-0 shadow-none small" placeholder="Cari nama nasabah atau alamat...">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <select name="status" class="form-select border rounded-3 shadow-none small" onchange="this.form.submit()">
+                            <option value="">Semua Status</option>
+                            <option value="Mahasiswa" {{ request('status') == 'Mahasiswa' ? 'selected' : '' }}>Mahasiswa</option>
+                            <option value="Umum" {{ request('status') == 'Umum' ? 'selected' : '' }}>Umum</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+
             <div class="table-responsive">
-                <table class="table table-hover mb-0">
-                    <thead>
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light border-top border-bottom">
                         <tr>
-                            <th>ID</th>
-                            <th>NAMA NASABAH</th>
-                            <th>ALAMAT</th>
-                            <th>NO. WHATSAPP</th>
-                            <th>STATUS</th>
-                            <th>TOTAL SALDO</th>
-                            <th class="text-center">AKSI</th>
+                            <th class="ps-4 py-3">ID</th>
+                            <th class="py-3">NAMA NASABAH</th>
+                            <th class="py-3">ALAMAT</th>
+                            <th class="py-3">NO. WHATSAPP</th>
+                            <th class="py-3">STATUS</th>
+                            <th class="py-3">TOTAL SALDO</th>
+                            <th class="pe-4 py-3 text-center">AKSI</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        @forelse($nasabah as $item)
-                        <tr>
-                            <td class="text-muted fw-medium">#{{ $item->id_nasabah }}</td>
-                            <td class="fw-semibold text-dark">{{ $item->nama_nasabah }}</td>
-                            <td class="text-secondary">{{ $item->alamat }}</td>
-                            <td class="text-secondary">{{ $item->no_hp }}</td>
-                            <td>
-                                @if($item->status_nasabah == 'Mahasiswa')
-                                    <span class="badge-mahasiswa">Mahasiswa</span>
-                                @else
-                                    <span class="badge-umum">Umum</span>
-                                @endif
-                            </td>
-                            <td class="fw-bold text-success">
-                                Rp {{ number_format($item->total_saldo, 0, ',', '.') }}
-                            </td>
-                            <td class="text-center">
-                                <button type="button" class="btn-action-edit me-1" data-bs-toggle="modal" data-bs-target="#modalEditNasabah{{ $item->id_nasabah }}">
-                                    Edit
-                                </button>
-                                <form action="{{ route('nasabah.destroy', $item->id_nasabah) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus nasabah ini?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn-action-delete">Hapus</button>
-                                </form>
-                            </td>
-                        </tr>
-
-                        <!-- Modal Edit Nasabah -->
-                        <div class="modal fade" id="modalEditNasabah{{ $item->id_nasabah }}" tabindex="-1">
-                            <div class="modal-dialog">
-                                <form action="{{ route('nasabah.update', $item->id_nasabah) }}" method="POST" class="modal-content">
-                                    @csrf
-                                    @method('PUT')
-                                    <div class="modal-header">
-                                        <h5 class="modal-title fw-bold">Edit Data Nasabah</h5>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                    </div>
-                                    <div class="modal-body">
-                                        <div class="mb-3">
-                                            <label class="form-label small fw-semibold">Nama Nasabah</label>
-                                            <input type="text" name="nama_nasabah" class="form-control" value="{{ $item->nama_nasabah }}" required>
-                                        </div>
-                                        <div class="mb-3">
-                                            <label class="form-label small fw-semibold">Alamat</label>
-                                            <textarea name="alamat" class="form-control" rows="2" required>{{ $item->alamat }}</textarea>
-                                        </div>
-                                        <div class="mb-3">
-                                            <label class="form-label small fw-semibold">No. WhatsApp</label>
-                                            <input type="text" name="no_hp" class="form-control" value="{{ $item->no_hp }}" required>
-                                        </div>
-                                        <div class="mb-3">
-                                            <label class="form-label small fw-semibold">Status</label>
-                                            <select name="status_nasabah" class="form-select" required>
-                                                <option value="Mahasiswa" {{ $item->status_nasabah == 'Mahasiswa' ? 'selected' : '' }}>Mahasiswa</option>
-                                                <option value="Umum" {{ $item->status_nasabah == 'Umum' ? 'selected' : '' }}>Umum</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="modal-footer">
-                                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
-                                        <button type="submit" class="btn btn-emerald">Simpan Perubahan</button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
+                    <tbody class="small">
+                        @forelse ($nasabah as $item)
+                            <tr>
+                                <td class="ps-4 text-muted fw-medium">#{{ $item->id_nasabah }}</td>
+                                <td class="fw-semibold text-dark">{{ $item->nama_nasabah }}</td>
+                                <td class="text-secondary">{{ $item->alamat }}</td>
+                                <td class="text-secondary">{{ $item->no_hp }}</td>
+                                <td>
+                                    @if ($item->status_nasabah === 'Mahasiswa')
+                                        <span class="badge rounded-pill badge-mahasiswa px-3 py-2">Mahasiswa</span>
+                                    @else
+                                        <span class="badge rounded-pill badge-umum px-3 py-2">Umum</span>
+                                    @endif
+                                </td>
+                                <td class="fw-bold text-emerald">
+                                    Rp {{ number_format($item->total_saldo, 0, ',', '.') }}
+                                </td>
+                                <td class="pe-4 text-center">
+                                    <button type="button" class="btn btn-light btn-sm border me-1" data-bs-toggle="modal" data-bs-target="#modalEditNasabah{{ $item->id_nasabah }}">
+                                        Edit
+                                    </button>
+                                    <form action="{{ route('nasabah.destroy', $item->id_nasabah) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus nasabah ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">Hapus</button>
+                                    </form>
+                                </td>
+                            </tr>
                         @empty
-                        <tr>
-                            <td colspan="7" class="text-center py-4 text-muted">Belum ada data nasabah.</td>
-                        </tr>
+                            <tr>
+                                <td colspan="7" class="text-center py-5 text-muted">
+                                    <i class="bi bi-people fs-3 d-block mb-2 opacity-50"></i>
+                                    Belum ada data nasabah.
+                                </td>
+                            </tr>
                         @endforelse
                     </tbody>
                 </table>
             </div>
         </div>
+
+        <!-- Modal Edit Nasabah (di luar table agar HTML valid) -->
+        @foreach ($nasabah as $item)
+            <div class="modal fade" id="modalEditNasabah{{ $item->id_nasabah }}" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <form action="{{ route('nasabah.update', $item->id_nasabah) }}" method="POST" class="modal-content rounded-4 border-0 shadow">
+                        @csrf
+                        @method('PUT')
+                        <div class="modal-header border-bottom">
+                            <h5 class="modal-title fw-bold text-emerald">Edit Data Nasabah</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold">Nama Nasabah</label>
+                                <input type="text" name="nama_nasabah" class="form-control" value="{{ $item->nama_nasabah }}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold">Alamat</label>
+                                <textarea name="alamat" class="form-control" rows="2" required>{{ $item->alamat }}</textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold">No. WhatsApp</label>
+                                <input type="text" name="no_hp" class="form-control" maxlength="15" value="{{ $item->no_hp }}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold">Status</label>
+                                <select name="status_nasabah" class="form-select" required>
+                                    <option value="Mahasiswa" {{ $item->status_nasabah === 'Mahasiswa' ? 'selected' : '' }}>Mahasiswa</option>
+                                    <option value="Umum" {{ $item->status_nasabah === 'Umum' ? 'selected' : '' }}>Umum</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="modal-footer border-top">
+                            <button type="button" class="btn btn-light btn-sm px-3" data-bs-dismiss="modal">Batal</button>
+                            <button type="submit" class="btn btn-emerald btn-sm px-4">Simpan Perubahan</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        @endforeach
+
+        <!-- Modal Tambah Nasabah -->
+        <div class="modal fade" id="modalTambahNasabah" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <form action="{{ route('nasabah.store') }}" method="POST" class="modal-content rounded-4 border-0 shadow">
+                    @csrf
+                    <div class="modal-header border-bottom">
+                        <h5 class="modal-title fw-bold text-emerald">Tambah Nasabah Baru</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Nama Nasabah</label>
+                            <input type="text" name="nama_nasabah" class="form-control" value="{{ old('nama_nasabah') }}" placeholder="Contoh: Budi Santoso" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Alamat</label>
+                            <textarea name="alamat" class="form-control" rows="2" placeholder="Masukkan alamat lengkap" required>{{ old('alamat') }}</textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">No. WhatsApp</label>
+                            <input type="text" name="no_hp" class="form-control" maxlength="15" value="{{ old('no_hp') }}" placeholder="0812xxxxxxxx" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Status</label>
+                            <select name="status_nasabah" class="form-select" required>
+                                <option value="Mahasiswa" {{ old('status_nasabah') === 'Mahasiswa' ? 'selected' : '' }}>Mahasiswa</option>
+                                <option value="Umum" {{ old('status_nasabah') === 'Umum' ? 'selected' : '' }}>Umum</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top">
+                        <button type="button" class="btn btn-light btn-sm px-3" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-emerald btn-sm px-4">Simpan Nasabah</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
     </main>
 
-    <!-- Modal Tambah Nasabah -->
-    <div class="modal fade" id="modalTambahNasabah" tabindex="-1">
-        <div class="modal-dialog">
-            <form action="{{ route('nasabah.store') }}" method="POST" class="modal-content">
-                @csrf
-                <div class="modal-header">
-                    <h5 class="modal-title fw-bold">Tambah Nasabah Baru</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="mb-3">
-                        <label class="form-label small fw-semibold">Nama Nasabah</label>
-                        <input type="text" name="nama_nasabah" class="form-control" placeholder="Contoh: Fairus Idzihar Khalisha" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label small fw-semibold">Alamat</label>
-                        <textarea name="alamat" class="form-control" rows="2" placeholder="Masukkan alamat lengkap" required></textarea>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label small fw-semibold">No. WhatsApp</label>
-                        <input type="text" name="no_hp" class="form-control" placeholder="0812xxxxxxxx" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label small fw-semibold">Status</label>
-                        <select name="status_nasabah" class="form-select" required>
-                            <option value="Mahasiswa">Mahasiswa</option>
-                            <option value="Umum">Umum</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-emerald">Simpan Nasabah</button>
-                </div>
-            </form>
-        </div>
-    </div>
+    <!-- Footer -->
+    <footer class="bg-white border-top py-3 text-center text-muted small mt-4">
+        &copy; {{ date('Y') }} BankSampah Digital &middot; <a href="{{ route('dashboard') }}" class="text-emerald text-decoration-none">Dashboard</a>
+    </footer>
 
-    <script src="https://jsdelivr.net"></script>
+    <!-- Bootstrap JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>

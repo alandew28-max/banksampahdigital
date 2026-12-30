@@ -115,7 +115,7 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link px-3 text-secondary fw-medium" href="{{ route('dashboard') }}#data-nasabah">
+                        <a class="nav-link px-3 text-secondary fw-medium" href="{{ route('nasabah.index') }}">
                             <i class="bi bi-people me-1"></i> Data Nasabah
                         </a>
                     </li>
@@ -125,14 +125,14 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link px-3 text-secondary fw-medium" href="{{ route('dashboard') }}#riwayat-setoran">
+                        <a class="nav-link px-3 text-secondary fw-medium" href="{{ route('transaksi-setoran.index') }}">
                             <i class="bi bi-file-earmark-text me-1"></i> Transaksi Setoran
                         </a>
                     </li>
                 </ul>
 
                 <div class="d-flex align-items-center gap-2">
-                    <a href="{{ route('dashboard') }}" class="btn btn-emerald btn-sm px-3 py-2 fw-semibold rounded-3">
+                    <a href="{{ route('transaksi-setoran.index', ['tab' => 'input']) }}" class="btn btn-emerald btn-sm px-3 py-2 fw-semibold rounded-3">
                         + Setor Sampah
                     </a>
                     <form action="{{ route('logout') }}" method="POST" class="m-0">

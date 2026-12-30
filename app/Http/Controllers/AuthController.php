@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Models\ProfilNasabah;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
@@ -41,21 +42,23 @@ class AuthController extends Controller
             ])->withInput();
         }
 
-        // 3. Simpan ke tabel users
-        $user = new User();
-        $user->name = $request->name;
-        $user->email = $request->email;
-        $user->password = $request->password;
-        $user->save();
+        DB::transaction(function () use ($request) {
+            // 3. Simpan ke tabel users
+            $user = new User();
+            $user->name = $request->name;
+            $user->email = $request->email;
+            $user->password = $request->password;
+            $user->save();
 
-        // 4. Otomatis simpan juga ke tabel profil_nasabah
-        ProfilNasabah::create([
-            'nama_nasabah'   => $request->name,
-            'alamat'         => $request->alamat ?? '-',
-            'no_hp'          => $request->no_hp ?? '-',
-            'status_nasabah' => 'Mahasiswa',
-            'total_saldo'    => 0,
-        ]);
+            // 4. Otomatis simpan juga ke tabel profil_nasabah
+            ProfilNasabah::create([
+                'nama_nasabah'   => $request->name,
+                'alamat'         => $request->alamat ?? '-',
+                'no_hp'          => $request->no_hp ?? '-',
+                'status_nasabah' => 'Mahasiswa',
+                'total_saldo'    => 0,
+            ]);
+        });
 
         // 5. Arahkan ke halaman login dengan pesan sukses
         return redirect('/login')->with('success', 'Registrasi berhasil! Silakan masuk dengan akun kalian.');
